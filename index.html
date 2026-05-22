@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Road-Flow — Manifesto de Infraestrutura Inteligente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nexusBg: '#0B0F19',
+                        nexusGreen: '#10B981',
+                        nexusCyan: '#06B6D4',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-nexusBg text-gray-100 font-sans selection:bg-nexusCyan selection:text-nexusBg">
+
+    <header class="relative h-screen flex flex-col justify-between items-center text-center px-4 overflow-hidden border-b border-gray-800">
+        <div class="absolute inset-0 z-0 opacity-40 bg-gradient-to-b from-transparent to-nexusBg">
+            <video autoplay loop muted playsinline class="w-full h-full object-cover">
+                <source src="WhatsApp Video 2026-05-21 at 20.23.23.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <nav class="w-full max-w-7xl mx-auto flex justify-between items-center py-6 z-10">
+            <div class="text-xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-nexusCyan to-nexusGreen">
+                NEXUS ROAD-FLOW
+            </div>
+            <span class="text-xs tracking-widest text-nexusCyan border border-nexusCyan/30 px-3 py-1 rounded-full uppercase bg-nexusCyan/5">
+                Protocolo Ativo V2X
+            </span>
+        </nav>
+
+        <div class="max-w-4xl mx-auto z-10 my-auto">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
+                A estrada que <span class="text-transparent bg-clip-text bg-gradient-to-r from-nexusCyan to-nexusGreen">pensa, protege</span> e gera energia.
+            </h1>
+            <p class="text-base md:text-xl text-gray-400 max-w-2xl mx-auto mb-8">
+                Transformando a infraestrutura viária de um custo passivo num ecossistema vivo através do movimento sincronizado.
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="#live-manifesto" class="bg-gradient-to-r from-nexusCyan to-nexusGreen text-nexusBg font-bold px-8 py-4 rounded-xl shadow-lg hover:scale-105 transition-transform duration-300">
+                    Ver Manifesto API
+                </a>
+            </div>
+        </div>
+        <div class="z-10 pb-6 text-gray-500 text-xs tracking-widest uppercase">Scroll para ver a conexão ativa ↓</div>
+    </header>
+
+    <section id="live-manifesto" class="py-24 px-4 max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-xs font-mono tracking-widest text-nexusCyan border border-nexusCyan/20 px-3 py-1 rounded-full bg-nexusCyan/5 uppercase">// Sincronização em Tempo Real</span>
+            <h2 class="text-3xl font-bold mt-4">Documentação Buscada via API do Notion</h2>
+            <p class="text-gray-400 text-sm mt-2">Os dados abaixo são extraídos diretamente do banco de dados centralizado do projeto.</p>
+        </div>
+
+        <div id="notion-content" class="bg-gray-900/40 border border-gray-800 p-8 md:p-12 rounded-3xl space-y-6 shadow-xl backdrop-blur-sm min-h-[200px]">
+            <div class="flex flex-col items-center justify-center space-y-3 py-12 text-gray-500 animate-pulse">
+                <span>🔄</span>
+                <p class="text-xs font-mono">Conectando ao gateway do Notion Core...</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        async function carregarConteudoDoNotion() {
+            const container = document.getElementById('notion-content');
+            try {
+                // Executa a chamada para a nossa Serverless Function na Vercel
+                const response = await fetch('/api/notion');
+                if (!response.ok) throw new Error('Falha ao obter resposta do gateway.');
+                
+                const dados = await response.json();
+                container.innerHTML = ''; // Limpa o estado de "carregando"
+
+                if(dados.length === 0) {
+                    container.innerHTML = `<p class="text-gray-500 text-center font-mono text-sm">Nenhum bloco de texto público encontrado na página do Notion.</p>`;
+                    return;
+                }
+
+                // Renderiza os blocos vindos do Notion dinamicamente com Tailwind
+                dados.forEach(bloco => {
+                    if (bloco.type === 'h1') {
+                        const h1 = document.createElement('h3');
+                        h1.className = "text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-nexusCyan to-nexusGreen pt-4 border-t border-gray-800/60 first:border-0 first:pt-0";
+                        h1.textContent = bloco.text;
+                        container.appendChild(h1);
+                    } else if (bloco.type === 'p') {
+                        const p = document.createElement('p');
+                        p.className = "text-gray-400 text-sm md:text-base leading-relaxed tracking-wide";
+                        p.textContent = bloco.text;
+                        container.appendChild(p);
+                    }
+                });
+
+            } catch (error) {
+                container.innerHTML = `
+                    <div class="text-center p-6 border border-red-500/20 bg-red-500/5 rounded-2xl">
+                        <p class="text-red-400 text-sm font-mono">⚠️ Erro na renderização dinâmica:</p>
+                        <p class="text-gray-500 text-xs mt-1">${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Executa a sincronização assim que a página carrega
+        document.addEventListener('DOMContentLoaded', carregarConteudoDoNotion);
+    </script>
+</body>
+</html>

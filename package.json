@@ -1,0 +1,9 @@
+{
+  "name": "nexus-roadflow-dynamic",
+  "version": "1.0.0",
+  "description": "Landing Page Dinâmica integrada à API do Notion",
+  "main": "api/notion.js",
+  "dependencies": {
+    "@notionhq/client": "^2.1.1"
+  }
+}
